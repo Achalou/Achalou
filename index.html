@@ -1070,6 +1070,9 @@ body.concert-modal-open{overflow:hidden}
 
 </style>
 
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="acha-lou-favicon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
 <a class="skip" href="#accueil">Aller au contenu</a>
@@ -2198,4 +2201,8 @@ document.write('<script src="concerts.js?v=' + Date.now() + '"><\/script>');
 })();
 </script>
 
+<aside id="pwaInstall" hidden style="padding:14px;text-align:center;background:#eadfca"><button id="pwaInstallButton" type="button" class="cta" style="border:0;cursor:pointer;margin:0">Installer A’Cha Lou</button><p id="pwaInstallHelp" hidden role="status">Sur iPhone : dans Safari, touchez Partager puis Sur l’écran d’accueil. Sur Android : ouvrez le menu du navigateur puis Installer l’application ou Ajouter à l’écran d’accueil.</p></aside>
+<script>
+(()=>{const box=document.getElementById('pwaInstall'),button=document.getElementById('pwaInstallButton'),help=document.getElementById('pwaInstallHelp');let prompt=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(!standalone())box.hidden=false;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;if(!standalone())box.hidden=false});button.addEventListener('click',async()=>{if(prompt){const p=prompt;prompt=null;await p.prompt();const result=await p.userChoice;if(result.outcome==='accepted')box.hidden=true;}else help.hidden=!help.hidden;});window.addEventListener('appinstalled',()=>{box.hidden=true;prompt=null});if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('PWA',e));})();
+</script>
 </body></html>

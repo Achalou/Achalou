@@ -30,6 +30,16 @@ try {
   }
   await page.keyboard.press('Escape');
   await page.locator('#duoDialog').waitFor({state:'hidden'});
+  await page.locator('#contactMessageOpen').click();
+  await page.locator('#visitorMessageBox').waitFor({state:'visible'});
+  await page.locator('#contactProgrammer').click();
+  await page.locator('#organizerForm').waitFor({state:'visible'});
+  await page.locator('#visitorMessageBox').waitFor({state:'hidden'});
+  await page.locator('#contactMessageOpen').click();
+  await page.locator('#visitorMessageBox').waitFor({state:'visible'});
+  await page.locator('#organizerForm').waitFor({state:'hidden'});
+  await page.locator('#contactMessageOpen').click();
+  await page.locator('#visitorMessageBox').waitFor({state:'hidden'});
   assert.deepEqual(errors,[]);
   await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);

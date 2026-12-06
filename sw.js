@@ -1,0 +1,6 @@
+const CACHE='achalou-public-pwa-v1';
+const ROOT=new URL('./',self.location.href);
+const FILES=['index.html','concerts.js','acha-lou-favicon.png','acha-lou-logo.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(p=>new URL(p,ROOT).href))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('achalou-public-pwa-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==ROOT.origin||!u.pathname.startsWith(ROOT.pathname)||r.headers.has('Range'))return;const nav=r.mode==='navigate'&&(u.pathname===ROOT.pathname||u.pathname===ROOT.pathname+'index.html');const allowed=FILES.some(p=>u.pathname===ROOT.pathname+p);if(!nav&&!allowed)return;const key=new URL(nav?'index.html':u.pathname,ROOT).href;e.respondWith((async()=>{const c=await caches.open(CACHE);try{const res=await fetch(r);if(res.ok&&res.type==='basic')await c.put(key,res.clone());return res;}catch(err){return (await c.match(key))||Response.error();}})());});

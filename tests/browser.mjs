@@ -17,6 +17,15 @@ try {
    await page.locator('#'+modal).waitFor({state:'hidden'});
   }
   assert.deepEqual(errors,[]);
+  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
+  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  await page.context().setOffline(true);
+  await page.reload({waitUntil:'load'});
+  assert.equal(await page.locator('#duoOpen').count(),1);
+  assert.equal(await page.evaluate(async()=>{const r=await fetch('photos/photos.json');return r.ok}),true);
+  assert.equal(await page.evaluate(async()=>{const r=await fetch('musique/musique.json');return r.ok}),true);
+  assert.equal(await page.evaluate(async()=>{const r=await fetch('videos/videos.json');return r.ok}),true);
+  await page.context().setOffline(false);
   await page.close();
  }
 } finally {await browser.close()}

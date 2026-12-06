@@ -2,7 +2,7 @@
 (function(){
   const host=document.getElementById('musicGallery');
   if(!host) return;
-  const esc=value=>{const d=document.createElement('div');d.textContent=String(value||'');return d.innerHTML};
+  const esc=value=>{const d=document.createElement('div');d.textContent=String(value||'');return d.innerHTML.replace(/"/g,'&quot;').replace(/'/g,'&#39;')};
   fetch('musique/musique.json?v='+Date.now(),{cache:'no-store'})
     .then(r=>{if(!r.ok) throw new Error('Musique indisponible');return r.json()})
     .then(tracks=>{

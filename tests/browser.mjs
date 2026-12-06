@@ -16,6 +16,20 @@ try {
    await page.locator('#'+close).click();
    await page.locator('#'+modal).waitFor({state:'hidden'});
   }
+  await page.locator('#concertLibraryOpen').click();
+  await page.locator('#concertLibraryModal').waitFor({state:'visible'});
+  await page.locator('#concertLibraryClose').click();
+  await page.locator('#concertLibraryModal').waitFor({state:'hidden'});
+  await page.locator('#duoOpen').click();
+  await page.locator('#duoDialog').waitFor({state:'visible'});
+  for(const person of ['guillaume','simon']){
+   await page.locator('[data-duo-person="'+person+'"]').click();
+   await page.locator('#duoBio').waitFor({state:'visible'});
+   assert.ok((await page.locator('#duoBioText').textContent()).length>20);
+   await page.locator('#duoBack').click();
+  }
+  await page.keyboard.press('Escape');
+  await page.locator('#duoDialog').waitFor({state:'hidden'});
   assert.deepEqual(errors,[]);
   await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);

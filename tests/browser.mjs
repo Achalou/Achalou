@@ -55,6 +55,25 @@ try {
   }
   assert.equal(calls,2);
   await page.locator('#contactMessageOpen').click();
+  let organizerCalls=0;
+  await page.route('https://achalou-admin.achalou24.workers.dev/organisateur-public',async route=>{
+   organizerCalls++;
+   await route.fulfill({status:responseOk?200:500,headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:JSON.stringify({ok:responseOk})});
+  });
+  await page.locator('#contactProgrammer').click();
+  const organizer=page.locator('#organizerForm');
+  await organizer.evaluate(form=>form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})));
+  assert.match(await page.locator('#organizerStatus').textContent(),/téléphone/);
+  assert.equal(organizerCalls,0);
+  for(const ok of [true,false]){
+   responseOk=ok;
+   await organizer.locator('input[name="email"]').fill('test@example.invalid');
+   await organizer.evaluate(form=>form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})));
+   await page.locator('#organizerStatus.'+(ok?'ok':'err')).waitFor({state:'visible'});
+   assert.equal(await organizer.locator('button[type="submit"]').isEnabled(),true);
+  }
+  assert.equal(organizerCalls,2);
+  await page.locator('#contactProgrammer').click();
   assert.deepEqual(errors,[]);
   await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);

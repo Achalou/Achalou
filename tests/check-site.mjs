@@ -1,0 +1,16 @@
+import {readFileSync,existsSync,readdirSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import assert from 'node:assert/strict';
+const html=readFileSync('index.html','utf8');
+const paths=[...html.matchAll(/(?:src|href)="((?:js|css)\/[^"]+|concerts\.js|manifest\.json)"/g)].map(m=>m[1]);
+for(const p of paths) assert.ok(existsSync(p),'Missing '+p);
+for(const p of ['concerts.js','sw.js',...readdirSync('js').filter(p=>p.endsWith('.js')).map(p=>'js/'+p)]) execFileSync(process.execPath,['--check',p],{stdio:'inherit'});
+const manifest=JSON.parse(readFileSync('manifest.json','utf8'));
+for(const icon of manifest.icons) assert.ok(existsSync(icon.src),'Missing icon '+icon.src);
+const sw=readFileSync('sw.js','utf8');
+const cache=JSON.parse(sw.match(/const FILES=(\[[^\]]+\]);/)[1]);
+for(const p of cache) assert.ok(existsSync(p),'Missing cache file '+p);
+for(const p of paths) assert.ok(cache.includes(p),'Not cached '+p);
+assert.ok(!/script-src[^;]*unsafe-inline/.test(html),'Inline scripts allowed');
+assert.ok(!html.includes('document.write('),'document.write present');
+console.log('Static checks passed');

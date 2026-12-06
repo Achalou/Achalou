@@ -2,7 +2,7 @@
 (function(){
   const featured=document.getElementById('videoFeatured'),grid=document.getElementById('videoLibraryGrid'),modal=document.getElementById('videoLibraryModal'),open=document.getElementById('videoLibraryOpen'),close=document.getElementById('videoLibraryClose');
   if(!featured||!grid||!modal||!open||!close) return;
-  const esc=value=>{const d=document.createElement('div');d.textContent=String(value||'');return d.innerHTML};
+  const esc=value=>{const d=document.createElement('div');d.textContent=String(value||'');return d.innerHTML.replace(/"/g,'&quot;').replace(/'/g,'&#39;')};
   const validFile=v=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(String(v.fileId||''));
   const valid=v=>validFile(v)||/^[A-Za-z0-9_-]{11}$/.test(String(v.youtubeId||'').trim());
   const card=v=>{if(validFile(v)){const url='https://achalou-admin.achalou24.workers.dev/videos/file?id='+encodeURIComponent(v.fileId);return '<figure class="video-item"><video controls playsinline preload="metadata" style="width:100%;aspect-ratio:16/9;background:#000" src="'+url+'"></video><figcaption>'+esc(v.titre||'Vidéo A’Cha Lou')+' · <a href="'+url+'&amp;download=1">Télécharger MP4</a></figcaption></figure>';}const id=String(v.youtubeId||'').trim(),title=String(v.titre||'Vidéo A’Cha Lou').trim();return '<figure class="video-item"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'" title="'+esc(title)+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption>'+esc(title)+'</figcaption></figure>'};

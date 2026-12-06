@@ -2,7 +2,7 @@
 (function(){
   const featured=document.getElementById('photoFeatured'), grid=document.getElementById('photoAlbumGrid'), modal=document.getElementById('photoAlbumModal'), open=document.getElementById('photoAlbumOpen'), close=document.getElementById('photoAlbumClose'), lightbox=document.getElementById('photoLightbox'), lightImg=document.getElementById('photoLightboxImage'), lightClose=document.getElementById('photoLightboxClose'),prev=document.getElementById('photoLightboxPrev'),next=document.getElementById('photoLightboxNext'),info=document.getElementById('photoLightboxInfo');
   if(!featured||!grid||!modal||!open) return;
-  const esc=s=>{const d=document.createElement('div');d.textContent=String(s||'');return d.innerHTML};
+  const esc=s=>{const d=document.createElement('div');d.textContent=String(s||'');return d.innerHTML.replace(/"/g,'&quot;').replace(/'/g,'&#39;')};
   const validUrl=value=>{try{const u=new URL(String(value||''));return /^https?:$/.test(u.protocol)?u.href:''}catch{return ''}};
   const fmtDate=value=>{if(!/^\d{4}-\d{2}-\d{2}/.test(String(value||'')))return '';const [y,m,d]=String(value).slice(0,10).split('-');return new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric'}).format(new Date(Number(y),Number(m)-1,Number(d)))};
   const closeModal=()=>{modal.hidden=true;document.body.style.overflow='';open.focus()};

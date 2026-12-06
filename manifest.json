@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "A’Cha Lou – Duo de musique trad",
+  "short_name": "A’Cha Lou",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f0",
+  "theme_color": "#076495",
+  "icons": [
+    {
+      "src": "pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
